@@ -2,8 +2,8 @@ import uk.gov.hmrc.DefaultBuildSettings
 
 val appName = "customs-reference-data-test-frontend"
 
-ThisBuild / majorVersion := 0
-ThisBuild / scalaVersion := "3.5.0"
+ThisBuild / majorVersion      := 0
+ThisBuild / scalaVersion      := "3.5.0"
 ThisBuild / scalafmtOnCompile := true
 
 lazy val microservice = Project(appName, file("."))
@@ -17,7 +17,7 @@ lazy val microservice = Project(appName, file("."))
     PlayKeys.playDefaultPort := 9493,
     scalacOptions += "-Wconf:src=routes/.*:s"
   )
-  .settings(CodeCoverageSettings.settings*)
+  .settings(CodeCoverageSettings.settings *)
 
 lazy val it = project
   .enablePlugins(PlayScala)

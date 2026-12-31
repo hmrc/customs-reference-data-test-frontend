@@ -29,7 +29,9 @@ import scala.concurrent.{ExecutionContext, Future}
 
 class CustomsReferenceDataConnector @Inject() (http: HttpClientV2, config: AppConfig) {
 
-  def postReferenceDataList(body: Source[ByteString, ?])(implicit ec: ExecutionContext, hc: HeaderCarrier): Future[HttpResponse] = {
+  def postReferenceDataList(
+      body: Source[ByteString, ?]
+  )(implicit ec: ExecutionContext, hc: HeaderCarrier): Future[HttpResponse] = {
     val url = url"${config.customsReferenceDataUrl}/reference-data-lists"
     http
       .post(url)
@@ -41,7 +43,9 @@ class CustomsReferenceDataConnector @Inject() (http: HttpClientV2, config: AppCo
       .execute[HttpResponse]
   }
 
-  def postCustomsOfficeLists(body: Source[ByteString, ?])(implicit ec: ExecutionContext, hc: HeaderCarrier): Future[HttpResponse] = {
+  def postCustomsOfficeLists(
+      body: Source[ByteString, ?]
+  )(implicit ec: ExecutionContext, hc: HeaderCarrier): Future[HttpResponse] = {
     val url = url"${config.customsReferenceDataUrl}/customs-office-lists"
     http
       .post(url)
@@ -53,12 +57,12 @@ class CustomsReferenceDataConnector @Inject() (http: HttpClientV2, config: AppCo
       .execute[HttpResponse]
   }
 
-  def getList(listName: String, queryString: Map[String, Seq[String]])(implicit ec: ExecutionContext, hc: HeaderCarrier): Future[HttpResponse] = {
-    val queryParameters = queryString.toSeq.flatMap {
-      case (key, values) =>
-        values.map {
-          value => key -> value
-        }
+  def getList(
+      listName: String,
+      queryString: Map[String, Seq[String]]
+  )(implicit ec: ExecutionContext, hc: HeaderCarrier): Future[HttpResponse] = {
+    val queryParameters = queryString.toSeq.flatMap { case (key, values) =>
+      values.map(value => key -> value)
     }
     val url = url"${config.customsReferenceDataUrl}/lists/$listName?$queryParameters"
     http

@@ -93,33 +93,32 @@ class CustomsReferenceDataControllerSpec extends SpecBase with GuiceOneAppPerSui
           status(result) mustEqual OK
 
           val headerCarrierCaptor: ArgumentCaptor[HeaderCarrier] = ArgumentCaptor.forClass(classOf[HeaderCarrier])
-          verify(mockConnector).getList(eqTo(listName), eqTo(Map("countryId" -> Seq("GB"))))(any(), headerCarrierCaptor.capture())
+          verify(mockConnector)
+            .getList(eqTo(listName), eqTo(Map("countryId" -> Seq("GB"))))(any(), headerCarrierCaptor.capture())
           headerCarrierCaptor.getValue.authorization.value.value mustEqual bearerToken
         }
       }
 
-      "must return InternalServerError when get unsuccessful" in {
-        forAll(Gen.choose(400, 599).retryUntil(_ != 404)) {
-          errorCode =>
-            beforeEach()
+      "must return InternalServerError when get unsuccessful" in
+        forAll(Gen.choose(400, 599).retryUntil(_ != 404)) { errorCode =>
+          beforeEach()
 
-            when(mockConnector.getList(any(), any())(any(), any()))
-              .thenReturn(Future.successful(HttpResponse(errorCode, "")))
+          when(mockConnector.getList(any(), any())(any(), any()))
+            .thenReturn(Future.successful(HttpResponse(errorCode, "")))
 
-            val request = FakeRequest(GET, routes.CustomsReferenceDataController.get(listName).url)
-              .withHeaders(
-                "Authorization" -> bearerToken
-              )
+          val request = FakeRequest(GET, routes.CustomsReferenceDataController.get(listName).url)
+            .withHeaders(
+              "Authorization" -> bearerToken
+            )
 
-            val result = route(app, request).value
+          val result = route(app, request).value
 
-            status(result) mustEqual INTERNAL_SERVER_ERROR
+          status(result) mustEqual INTERNAL_SERVER_ERROR
 
-            val headerCarrierCaptor: ArgumentCaptor[HeaderCarrier] = ArgumentCaptor.forClass(classOf[HeaderCarrier])
-            verify(mockConnector).getList(eqTo(listName), eqTo(Map.empty))(any(), headerCarrierCaptor.capture())
-            headerCarrierCaptor.getValue.authorization.value.value mustEqual bearerToken
+          val headerCarrierCaptor: ArgumentCaptor[HeaderCarrier] = ArgumentCaptor.forClass(classOf[HeaderCarrier])
+          verify(mockConnector).getList(eqTo(listName), eqTo(Map.empty))(any(), headerCarrierCaptor.capture())
+          headerCarrierCaptor.getValue.authorization.value.value mustEqual bearerToken
         }
-      }
 
       "must return NotFound when get returns 404" in {
         when(mockConnector.getList(any(), any())(any(), any()))
@@ -140,4 +139,5 @@ class CustomsReferenceDataControllerSpec extends SpecBase with GuiceOneAppPerSui
       }
     }
   }
+
 }

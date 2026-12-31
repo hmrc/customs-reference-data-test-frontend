@@ -29,51 +29,50 @@ import scala.io.Source
 import scala.util.{Failure, Success, Try}
 
 class CustomsOfficeListController @Inject() (
-  mcc: MessagesControllerComponents
+    mcc: MessagesControllerComponents
 )(implicit val ec: ExecutionContext)
     extends FrontendController(mcc) {
 
   def compare(): Action[MultipartFormData[Files.TemporaryFile]] =
-    Action(parse.multipartFormData) {
-      request =>
-        def parseFile(file: FilePart[Files.TemporaryFile]): Try[Seq[CustomsOffice]] = {
-          val source  = Source.fromFile(file.ref.path.toFile)
-          val content = source.getLines().mkString("\n")
-          source.close()
-          Json.parse(content) match {
-            case JsArray(values) =>
-              Try(values.toSeq.map(_.as[CustomsOffice]))
-            case JsObject(underlying) =>
-              underlying.get("data") match {
-                case Some(JsArray(values)) =>
-                  Try(values.toSeq.map(_.as[CustomsOffice]))
-                case _ =>
-                  Failure(new Exception(s"${file.filename} contains invalid data"))
-              }
-            case _ =>
-              Failure(new Exception(s"${file.filename} contains invalid data"))
-          }
-        }
-
-        (request.body.file("v1"), request.body.file("v2")) match {
-          case (Some(v1File), Some(v2File)) =>
-            (parseFile(v1File), parseFile(v2File)) match {
-              case (Success(v1Data), Success(v2Data)) =>
-                val diffs = v2Data.foldLeft(Seq.empty[CustomsOffice]) {
-                  case (acc, customsOffice) =>
-                    if (v1Data.filter(_.id == customsOffice.id).contains(customsOffice)) {
-                      acc
-                    } else {
-                      acc :+ customsOffice
-                    }
-                }
-
-                Ok(Json.obj("count" -> diffs.length, "diffs" -> JsArray(diffs.map(Json.toJson(_)))))
+    Action(parse.multipartFormData) { request =>
+      def parseFile(file: FilePart[Files.TemporaryFile]): Try[Seq[CustomsOffice]] = {
+        val source  = Source.fromFile(file.ref.path.toFile)
+        val content = source.getLines().mkString("\n")
+        source.close()
+        Json.parse(content) match {
+          case JsArray(values) =>
+            Try(values.toSeq.map(_.as[CustomsOffice]))
+          case JsObject(underlying) =>
+            underlying.get("data") match {
+              case Some(JsArray(values)) =>
+                Try(values.toSeq.map(_.as[CustomsOffice]))
               case _ =>
-                BadRequest("One or more of the files contain invalid data")
+                Failure(new Exception(s"${file.filename} contains invalid data"))
             }
           case _ =>
-            BadRequest("Please attach two files called 'v1' and 'v2'")
+            Failure(new Exception(s"${file.filename} contains invalid data"))
         }
+      }
+
+      (request.body.file("v1"), request.body.file("v2")) match {
+        case (Some(v1File), Some(v2File)) =>
+          (parseFile(v1File), parseFile(v2File)) match {
+            case (Success(v1Data), Success(v2Data)) =>
+              val diffs = v2Data.foldLeft(Seq.empty[CustomsOffice]) { case (acc, customsOffice) =>
+                if (v1Data.filter(_.id == customsOffice.id).contains(customsOffice)) {
+                  acc
+                } else {
+                  acc :+ customsOffice
+                }
+              }
+
+              Ok(Json.obj("count" -> diffs.length, "diffs" -> JsArray(diffs.map(Json.toJson(_)))))
+            case _ =>
+              BadRequest("One or more of the files contain invalid data")
+          }
+        case _ =>
+          BadRequest("Please attach two files called 'v1' and 'v2'")
+      }
     }
+
 }

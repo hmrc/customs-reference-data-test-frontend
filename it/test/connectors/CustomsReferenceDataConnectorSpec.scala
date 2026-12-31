@@ -118,7 +118,8 @@ class CustomsReferenceDataConnectorSpec extends ItSpecBase with WireMockServerHa
               )
           )
 
-          val result: Future[HttpResponse] = connector.getList(listName, Map("country" -> Seq("GB"), "role" -> Seq("TRA")))
+          val result: Future[HttpResponse] =
+            connector.getList(listName, Map("country" -> Seq("GB"), "role" -> Seq("TRA")))
 
           result.futureValue.status mustEqual 200
         }
@@ -139,4 +140,5 @@ class CustomsReferenceDataConnectorSpec extends ItSpecBase with WireMockServerHa
       }
     }
   }
+
 }

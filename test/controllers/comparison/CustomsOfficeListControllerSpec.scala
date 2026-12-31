@@ -57,52 +57,52 @@ class CustomsOfficeListControllerSpec extends SpecBase with GuiceOneAppPerSuite 
       "when no diffs" in {
 
         val v1Content = Json.parse("""
-            |{
-            |  "data": [
-            |    {
-            |      "phoneNumber": "03000599436",
-            |      "roles": [
-            |        {
-            |          "role": "DEP"
-            |        }
-            |      ],
-            |      "name": "Heysham",
-            |      "state": "valid",
-            |      "id": "GB000008",
-            |      "languageCode": "EN",
-            |      "eMailAddress": "babatunde.adewole@hmrc.gsi.gov.uk",
-            |      "activeFrom": "2018-12-01",
-            |      "countryId": "GB"
-            |    }
-            |  ]
-            |}
-            |""".stripMargin)
+                                     |{
+                                     |  "data": [
+                                     |    {
+                                     |      "phoneNumber": "03000599436",
+                                     |      "roles": [
+                                     |        {
+                                     |          "role": "DEP"
+                                     |        }
+                                     |      ],
+                                     |      "name": "Heysham",
+                                     |      "state": "valid",
+                                     |      "id": "GB000008",
+                                     |      "languageCode": "EN",
+                                     |      "eMailAddress": "babatunde.adewole@hmrc.gsi.gov.uk",
+                                     |      "activeFrom": "2018-12-01",
+                                     |      "countryId": "GB"
+                                     |    }
+                                     |  ]
+                                     |}
+                                     |""".stripMargin)
 
         val v2Content = Json.parse("""
-            |[
-            |  {
-            |    "referenceNumber": "GB000008",
-            |    "countryCode": "GB",
-            |    "emailAddress": "babatunde.adewole@hmrc.gsi.gov.uk",
-            |    "phoneNumber": "03000599436",
-            |    "customsOfficeLsd": {
-            |      "languageCode": "EN",
-            |      "customsOfficeUsualName": "Heysham"
-            |    },
-            |    "customsOfficeTimetable": {
-            |      "customsOfficeTimetableLine": [
-            |        {
-            |          "customsOfficeRoleTrafficCompetence": [
-            |            {
-            |              "roleName": "DEP"
-            |            }
-            |          ]
-            |        }
-            |      ]
-            |    }
-            |  }
-            |]
-            |""".stripMargin)
+                                     |[
+                                     |  {
+                                     |    "referenceNumber": "GB000008",
+                                     |    "countryCode": "GB",
+                                     |    "emailAddress": "babatunde.adewole@hmrc.gsi.gov.uk",
+                                     |    "phoneNumber": "03000599436",
+                                     |    "customsOfficeLsd": {
+                                     |      "languageCode": "EN",
+                                     |      "customsOfficeUsualName": "Heysham"
+                                     |    },
+                                     |    "customsOfficeTimetable": {
+                                     |      "customsOfficeTimetableLine": [
+                                     |        {
+                                     |          "customsOfficeRoleTrafficCompetence": [
+                                     |            {
+                                     |              "roleName": "DEP"
+                                     |            }
+                                     |          ]
+                                     |        }
+                                     |      ]
+                                     |    }
+                                     |  }
+                                     |]
+                                     |""".stripMargin)
 
         def fakeRequest: FakeRequest[AnyContentAsMultipartFormData] = {
           val form: MultipartFormData[TemporaryFile] = MultipartFormData(
@@ -121,11 +121,11 @@ class CustomsOfficeListControllerSpec extends SpecBase with GuiceOneAppPerSuite 
         val result = route(app, fakeRequest).value
 
         val expectedJson = Json.parse("""
-            |{
-            |  "count": 0,
-            |  "diffs": []
-            |}
-            |""".stripMargin)
+                                        |{
+                                        |  "count": 0,
+                                        |  "diffs": []
+                                        |}
+                                        |""".stripMargin)
 
         status(result) mustEqual OK
         contentAsJson(result) mustEqual expectedJson
@@ -134,52 +134,52 @@ class CustomsOfficeListControllerSpec extends SpecBase with GuiceOneAppPerSuite 
       "when there are diffs" in {
 
         val v1Content = Json.parse("""
-            |{
-            |  "data": [
-            |    {
-            |      "phoneNumber": "03000599436",
-            |      "roles": [
-            |        {
-            |          "role": "DEP"
-            |        }
-            |      ],
-            |      "name": "Heysham",
-            |      "state": "valid",
-            |      "id": "GB000008",
-            |      "languageCode": "EN",
-            |      "eMailAddress": "babatunde.adewole@hmrc.gsi.gov.uk",
-            |      "activeFrom": "2018-12-01",
-            |      "countryId": "GB"
-            |    }
-            |  ]
-            |}
-            |""".stripMargin)
+                                     |{
+                                     |  "data": [
+                                     |    {
+                                     |      "phoneNumber": "03000599436",
+                                     |      "roles": [
+                                     |        {
+                                     |          "role": "DEP"
+                                     |        }
+                                     |      ],
+                                     |      "name": "Heysham",
+                                     |      "state": "valid",
+                                     |      "id": "GB000008",
+                                     |      "languageCode": "EN",
+                                     |      "eMailAddress": "babatunde.adewole@hmrc.gsi.gov.uk",
+                                     |      "activeFrom": "2018-12-01",
+                                     |      "countryId": "GB"
+                                     |    }
+                                     |  ]
+                                     |}
+                                     |""".stripMargin)
 
         val v2Content = Json.parse("""
-            |[
-            |  {
-            |    "referenceNumber": "GB000008",
-            |    "countryCode": "GB",
-            |    "emailAddress": "babatunde.adewole@hmrc.gsi.gov.uk",
-            |    "phoneNumber": "03000599436",
-            |    "customsOfficeLsd": {
-            |      "languageCode": "EN",
-            |      "customsOfficeUsualName": "Heysham"
-            |    },
-            |    "customsOfficeTimetable": {
-            |      "customsOfficeTimetableLine": [
-            |        {
-            |          "customsOfficeRoleTrafficCompetence": [
-            |            {
-            |              "roleName": "DES"
-            |            }
-            |          ]
-            |        }
-            |      ]
-            |    }
-            |  }
-            |]
-            |""".stripMargin)
+                                     |[
+                                     |  {
+                                     |    "referenceNumber": "GB000008",
+                                     |    "countryCode": "GB",
+                                     |    "emailAddress": "babatunde.adewole@hmrc.gsi.gov.uk",
+                                     |    "phoneNumber": "03000599436",
+                                     |    "customsOfficeLsd": {
+                                     |      "languageCode": "EN",
+                                     |      "customsOfficeUsualName": "Heysham"
+                                     |    },
+                                     |    "customsOfficeTimetable": {
+                                     |      "customsOfficeTimetableLine": [
+                                     |        {
+                                     |          "customsOfficeRoleTrafficCompetence": [
+                                     |            {
+                                     |              "roleName": "DES"
+                                     |            }
+                                     |          ]
+                                     |        }
+                                     |      ]
+                                     |    }
+                                     |  }
+                                     |]
+                                     |""".stripMargin)
 
         def fakeRequest: FakeRequest[AnyContentAsMultipartFormData] = {
           val form: MultipartFormData[TemporaryFile] = MultipartFormData(
@@ -198,23 +198,23 @@ class CustomsOfficeListControllerSpec extends SpecBase with GuiceOneAppPerSuite 
         val result = route(app, fakeRequest).value
 
         val expectedJson = Json.parse("""
-            |{
-            |  "count": 1,
-            |  "diffs": [
-            |    {
-            |      "phoneNumber": "03000599436",
-            |      "roles": [
-            |        "DES"
-            |      ],
-            |      "name": "Heysham",
-            |      "id": "GB000008",
-            |      "languageCode": "EN",
-            |      "emailAddress": "babatunde.adewole@hmrc.gsi.gov.uk",
-            |      "countryId": "GB"
-            |    }
-            |  ]
-            |}
-            |""".stripMargin)
+                                        |{
+                                        |  "count": 1,
+                                        |  "diffs": [
+                                        |    {
+                                        |      "phoneNumber": "03000599436",
+                                        |      "roles": [
+                                        |        "DES"
+                                        |      ],
+                                        |      "name": "Heysham",
+                                        |      "id": "GB000008",
+                                        |      "languageCode": "EN",
+                                        |      "emailAddress": "babatunde.adewole@hmrc.gsi.gov.uk",
+                                        |      "countryId": "GB"
+                                        |    }
+                                        |  ]
+                                        |}
+                                        |""".stripMargin)
 
         status(result) mustEqual OK
         contentAsJson(result) mustEqual expectedJson
@@ -223,168 +223,168 @@ class CustomsOfficeListControllerSpec extends SpecBase with GuiceOneAppPerSuite 
       "when there are multiple offices with the same ID" in {
 
         val v1Content = Json.parse("""
-            |{
-            |  "data": [
-            |    {
-            |      "phoneNumber": "+ 359",
-            |      "roles": [
-            |        {
-            |          "role": "DEP"
-            |        },
-            |        {
-            |          "role": "DES"
-            |        },
-            |        {
-            |          "role": "EIN"
-            |        },
-            |        {
-            |          "role": "ENL"
-            |        },
-            |        {
-            |          "role": "ENQ"
-            |        },
-            |        {
-            |          "role": "EXL"
-            |        },
-            |        {
-            |          "role": "EXP"
-            |        },
-            |        {
-            |          "role": "REC"
-            |        }
-            |      ],
-            |      "name": "МБ Монтана",
-            |      "state": "valid",
-            |      "id": "BG004210",
-            |      "languageCode": "BG",
-            |      "activeFrom": "2019-01-01",
-            |      "countryId": "BG"
-            |    },
-            |    {
-            |      "phoneNumber": "+ 359",
-            |      "roles": [
-            |        {
-            |          "role": "DEP"
-            |        },
-            |        {
-            |          "role": "DES"
-            |        },
-            |        {
-            |          "role": "EIN"
-            |        },
-            |        {
-            |          "role": "ENL"
-            |        },
-            |        {
-            |          "role": "ENQ"
-            |        },
-            |        {
-            |          "role": "EXL"
-            |        },
-            |        {
-            |          "role": "EXP"
-            |        },
-            |        {
-            |          "role": "REC"
-            |        }
-            |      ],
-            |      "name": "MB Montana",
-            |      "state": "valid",
-            |      "id": "BG004210",
-            |      "languageCode": "EN",
-            |      "activeFrom": "2019-01-01",
-            |      "countryId": "BG"
-            |    }
-            |  ]
-            |}
-            |""".stripMargin)
+                                     |{
+                                     |  "data": [
+                                     |    {
+                                     |      "phoneNumber": "+ 359",
+                                     |      "roles": [
+                                     |        {
+                                     |          "role": "DEP"
+                                     |        },
+                                     |        {
+                                     |          "role": "DES"
+                                     |        },
+                                     |        {
+                                     |          "role": "EIN"
+                                     |        },
+                                     |        {
+                                     |          "role": "ENL"
+                                     |        },
+                                     |        {
+                                     |          "role": "ENQ"
+                                     |        },
+                                     |        {
+                                     |          "role": "EXL"
+                                     |        },
+                                     |        {
+                                     |          "role": "EXP"
+                                     |        },
+                                     |        {
+                                     |          "role": "REC"
+                                     |        }
+                                     |      ],
+                                     |      "name": "МБ Монтана",
+                                     |      "state": "valid",
+                                     |      "id": "BG004210",
+                                     |      "languageCode": "BG",
+                                     |      "activeFrom": "2019-01-01",
+                                     |      "countryId": "BG"
+                                     |    },
+                                     |    {
+                                     |      "phoneNumber": "+ 359",
+                                     |      "roles": [
+                                     |        {
+                                     |          "role": "DEP"
+                                     |        },
+                                     |        {
+                                     |          "role": "DES"
+                                     |        },
+                                     |        {
+                                     |          "role": "EIN"
+                                     |        },
+                                     |        {
+                                     |          "role": "ENL"
+                                     |        },
+                                     |        {
+                                     |          "role": "ENQ"
+                                     |        },
+                                     |        {
+                                     |          "role": "EXL"
+                                     |        },
+                                     |        {
+                                     |          "role": "EXP"
+                                     |        },
+                                     |        {
+                                     |          "role": "REC"
+                                     |        }
+                                     |      ],
+                                     |      "name": "MB Montana",
+                                     |      "state": "valid",
+                                     |      "id": "BG004210",
+                                     |      "languageCode": "EN",
+                                     |      "activeFrom": "2019-01-01",
+                                     |      "countryId": "BG"
+                                     |    }
+                                     |  ]
+                                     |}
+                                     |""".stripMargin)
 
         val v2Content = Json.parse("""
-            |[
-            |  {
-            |    "referenceNumber": "BG004210",
-            |    "countryCode": "BG",
-            |    "emailAddress": null,
-            |    "phoneNumber": "+ 359",
-            |    "customsOfficeLsd": {
-            |      "customsOfficeUsualName": "MB Montana",
-            |      "languageCode": "EN"
-            |    },
-            |    "customsOfficeTimetable": {
-            |      "customsOfficeTimetableLine": [
-            |        {
-            |          "customsOfficeRoleTrafficCompetence": [
-            |            {
-            |              "roleName": "DEP",
-            |              "trafficType": "R"
-            |            },
-            |            {
-            |              "roleName": "DEP",
-            |              "trafficType": "V"
-            |            },
-            |            {
-            |              "roleName": "DES",
-            |              "trafficType": "R"
-            |            },
-            |            {
-            |              "roleName": "DES",
-            |              "trafficType": "V"
-            |            },
-            |            {
-            |              "roleName": "EIN",
-            |              "trafficType": "R"
-            |            },
-            |            {
-            |              "roleName": "EIN",
-            |              "trafficType": "V"
-            |            },
-            |            {
-            |              "roleName": "ENL",
-            |              "trafficType": "R"
-            |            },
-            |            {
-            |              "roleName": "ENL",
-            |              "trafficType": "V"
-            |            },
-            |            {
-            |              "roleName": "ENQ",
-            |              "trafficType": "R"
-            |            },
-            |            {
-            |              "roleName": "ENQ",
-            |              "trafficType": "V"
-            |            },
-            |            {
-            |              "roleName": "EXL",
-            |              "trafficType": "R"
-            |            },
-            |            {
-            |              "roleName": "EXL",
-            |              "trafficType": "V"
-            |            },
-            |            {
-            |              "roleName": "EXP",
-            |              "trafficType": "R"
-            |            },
-            |            {
-            |              "roleName": "EXP",
-            |              "trafficType": "V"
-            |            },
-            |            {
-            |              "roleName": "REC",
-            |              "trafficType": "R"
-            |            },
-            |            {
-            |              "roleName": "REC",
-            |              "trafficType": "V"
-            |            }
-            |          ]
-            |        }
-            |      ]
-            |    }
-            |  }
-            |]
-            |""".stripMargin)
+                                     |[
+                                     |  {
+                                     |    "referenceNumber": "BG004210",
+                                     |    "countryCode": "BG",
+                                     |    "emailAddress": null,
+                                     |    "phoneNumber": "+ 359",
+                                     |    "customsOfficeLsd": {
+                                     |      "customsOfficeUsualName": "MB Montana",
+                                     |      "languageCode": "EN"
+                                     |    },
+                                     |    "customsOfficeTimetable": {
+                                     |      "customsOfficeTimetableLine": [
+                                     |        {
+                                     |          "customsOfficeRoleTrafficCompetence": [
+                                     |            {
+                                     |              "roleName": "DEP",
+                                     |              "trafficType": "R"
+                                     |            },
+                                     |            {
+                                     |              "roleName": "DEP",
+                                     |              "trafficType": "V"
+                                     |            },
+                                     |            {
+                                     |              "roleName": "DES",
+                                     |              "trafficType": "R"
+                                     |            },
+                                     |            {
+                                     |              "roleName": "DES",
+                                     |              "trafficType": "V"
+                                     |            },
+                                     |            {
+                                     |              "roleName": "EIN",
+                                     |              "trafficType": "R"
+                                     |            },
+                                     |            {
+                                     |              "roleName": "EIN",
+                                     |              "trafficType": "V"
+                                     |            },
+                                     |            {
+                                     |              "roleName": "ENL",
+                                     |              "trafficType": "R"
+                                     |            },
+                                     |            {
+                                     |              "roleName": "ENL",
+                                     |              "trafficType": "V"
+                                     |            },
+                                     |            {
+                                     |              "roleName": "ENQ",
+                                     |              "trafficType": "R"
+                                     |            },
+                                     |            {
+                                     |              "roleName": "ENQ",
+                                     |              "trafficType": "V"
+                                     |            },
+                                     |            {
+                                     |              "roleName": "EXL",
+                                     |              "trafficType": "R"
+                                     |            },
+                                     |            {
+                                     |              "roleName": "EXL",
+                                     |              "trafficType": "V"
+                                     |            },
+                                     |            {
+                                     |              "roleName": "EXP",
+                                     |              "trafficType": "R"
+                                     |            },
+                                     |            {
+                                     |              "roleName": "EXP",
+                                     |              "trafficType": "V"
+                                     |            },
+                                     |            {
+                                     |              "roleName": "REC",
+                                     |              "trafficType": "R"
+                                     |            },
+                                     |            {
+                                     |              "roleName": "REC",
+                                     |              "trafficType": "V"
+                                     |            }
+                                     |          ]
+                                     |        }
+                                     |      ]
+                                     |    }
+                                     |  }
+                                     |]
+                                     |""".stripMargin)
 
         def fakeRequest: FakeRequest[AnyContentAsMultipartFormData] = {
           val form: MultipartFormData[TemporaryFile] = MultipartFormData(
@@ -403,11 +403,11 @@ class CustomsOfficeListControllerSpec extends SpecBase with GuiceOneAppPerSuite 
         val result = route(app, fakeRequest).value
 
         val expectedJson = Json.parse("""
-            |{
-            |  "count": 0,
-            |  "diffs": []
-            |}
-            |""".stripMargin)
+                                        |{
+                                        |  "count": 0,
+                                        |  "diffs": []
+                                        |}
+                                        |""".stripMargin)
 
         status(result) mustEqual OK
         contentAsJson(result) mustEqual expectedJson
@@ -418,40 +418,40 @@ class CustomsOfficeListControllerSpec extends SpecBase with GuiceOneAppPerSuite 
       "when v1 file is invalid" in {
 
         val v1Content = Json.parse("""
-            |{
-            |  "data": [
-            |    {
-            |      "foo": "bar"
-            |    }
-            |  ]
-            |}
-            |""".stripMargin)
+                                     |{
+                                     |  "data": [
+                                     |    {
+                                     |      "foo": "bar"
+                                     |    }
+                                     |  ]
+                                     |}
+                                     |""".stripMargin)
 
         val v2Content = Json.parse("""
-            |[
-            |  {
-            |    "referenceNumber": "GB000008",
-            |    "countryCode": "GB",
-            |    "emailAddress": "babatunde.adewole@hmrc.gsi.gov.uk",
-            |    "phoneNumber": "03000599436",
-            |    "customsOfficeLsd": {
-            |      "languageCode": "EN",
-            |      "customsOfficeUsualName": "Heysham"
-            |    },
-            |    "customsOfficeTimetable": {
-            |      "customsOfficeTimetableLine": [
-            |        {
-            |          "customsOfficeRoleTrafficCompetence": [
-            |            {
-            |              "roleName": "DES"
-            |            }
-            |          ]
-            |        }
-            |      ]
-            |    }
-            |  }
-            |]
-            |""".stripMargin)
+                                     |[
+                                     |  {
+                                     |    "referenceNumber": "GB000008",
+                                     |    "countryCode": "GB",
+                                     |    "emailAddress": "babatunde.adewole@hmrc.gsi.gov.uk",
+                                     |    "phoneNumber": "03000599436",
+                                     |    "customsOfficeLsd": {
+                                     |      "languageCode": "EN",
+                                     |      "customsOfficeUsualName": "Heysham"
+                                     |    },
+                                     |    "customsOfficeTimetable": {
+                                     |      "customsOfficeTimetableLine": [
+                                     |        {
+                                     |          "customsOfficeRoleTrafficCompetence": [
+                                     |            {
+                                     |              "roleName": "DES"
+                                     |            }
+                                     |          ]
+                                     |        }
+                                     |      ]
+                                     |    }
+                                     |  }
+                                     |]
+                                     |""".stripMargin)
 
         def fakeRequest: FakeRequest[AnyContentAsMultipartFormData] = {
           val form: MultipartFormData[TemporaryFile] = MultipartFormData(
@@ -475,34 +475,34 @@ class CustomsOfficeListControllerSpec extends SpecBase with GuiceOneAppPerSuite 
       "when v2 file is invalid" in {
 
         val v1Content = Json.parse("""
-            |{
-            |  "data": [
-            |    {
-            |      "phoneNumber": "03000599436",
-            |      "roles": [
-            |        {
-            |          "role": "DEP"
-            |        }
-            |      ],
-            |      "name": "Heysham",
-            |      "state": "valid",
-            |      "id": "GB000008",
-            |      "languageCode": "EN",
-            |      "eMailAddress": "babatunde.adewole@hmrc.gsi.gov.uk",
-            |      "activeFrom": "2018-12-01",
-            |      "countryId": "GB"
-            |    }
-            |  ]
-            |}
-            |""".stripMargin)
+                                     |{
+                                     |  "data": [
+                                     |    {
+                                     |      "phoneNumber": "03000599436",
+                                     |      "roles": [
+                                     |        {
+                                     |          "role": "DEP"
+                                     |        }
+                                     |      ],
+                                     |      "name": "Heysham",
+                                     |      "state": "valid",
+                                     |      "id": "GB000008",
+                                     |      "languageCode": "EN",
+                                     |      "eMailAddress": "babatunde.adewole@hmrc.gsi.gov.uk",
+                                     |      "activeFrom": "2018-12-01",
+                                     |      "countryId": "GB"
+                                     |    }
+                                     |  ]
+                                     |}
+                                     |""".stripMargin)
 
         val v2Content = Json.parse("""
-            |[
-            |  {
-            |    "foo": "bar"
-            |  }
-            |]
-            |""".stripMargin)
+                                     |[
+                                     |  {
+                                     |    "foo": "bar"
+                                     |  }
+                                     |]
+                                     |""".stripMargin)
 
         def fakeRequest: FakeRequest[AnyContentAsMultipartFormData] = {
           val form: MultipartFormData[TemporaryFile] = MultipartFormData(
@@ -541,4 +541,5 @@ class CustomsOfficeListControllerSpec extends SpecBase with GuiceOneAppPerSuite 
       }
     }
   }
+
 }

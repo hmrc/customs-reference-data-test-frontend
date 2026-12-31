@@ -36,9 +36,7 @@ sealed trait CodeList {
           case _                  => None
         }
       }
-      .map {
-        fields => Json.obj(fields*)
-      }
+      .map(fields => Json.obj(fields*))
 
   def fields(entry: Node): Seq[Seq[(String, Option[JsValueWrapper])]] =
     Seq(
@@ -50,13 +48,12 @@ sealed trait CodeList {
 
   protected def getAttribute(entry: Node, key: String)(f: MetaData => Boolean): Option[JsValueWrapper] =
     (entry \\ key)
-      .find(
-        x => f(x.attributes)
-      )
+      .find(x => f(x.attributes))
       .map(_.text)
 
   protected def getDataItem(entry: Node, key: String): Option[JsValueWrapper] =
     getAttribute(entry, "dataItem")(_("name").map(_.text).contains(key))
+
 }
 
 object CodeList {
@@ -69,6 +66,7 @@ object CodeList {
       super.fields(entry).map {
         _ :+ codeKey -> getDataItem(entry, codeName)
       }
+
   }
 
   sealed trait StandardCodeList extends SingleFieldCodeList {
@@ -78,6 +76,7 @@ object CodeList {
       super.fields(entry).map {
         _ :+ descriptionKey -> getAttribute(entry, "description")(_("lang").map(_.text).contains("en"))
       }
+
   }
 
   case class AdditionalInformation(name: String) extends StandardCodeList {
@@ -179,28 +178,27 @@ object CodeList {
 
     override def fields(entry: Node): Seq[Seq[(String, Option[JsValueWrapper])]] = {
       val offices = (entry \ "dataGroup").filter(_.attributes("name").map(_.text).contains("CustomsOfficeLsd"))
-      offices.foldLeft[Seq[Seq[(String, Option[JsValueWrapper])]]](Nil) {
-        case (acc, office) =>
-          acc ++ super.fields(entry).map {
-            _ ++ Seq(
-              "languageCode" -> getDataItem(office, "LanguageCode"),
-              "name"         -> getDataItem(office, "CustomsOfficeUsualName"),
-              "phoneNumber"  -> getDataItem(entry, "PhoneNumber"),
-              "eMailAddress" -> getDataItem(entry, "EMailAddress"),
-              "id"           -> getDataItem(entry, "ReferenceNumber"),
-              "countryId"    -> getDataItem(entry, "CountryCode"),
-              "roles" -> {
-                val nodes = (entry \\ "dataItem").filter(_.attributes("name").map(_.text).contains("Role"))
-                val array = nodes.map(_.text).distinct.foldLeft(JsArray()) {
-                  case (acc, node) =>
-                    JsArray(acc.value :+ Json.obj("role" -> node))
-                }
-                Some(array)
+      offices.foldLeft[Seq[Seq[(String, Option[JsValueWrapper])]]](Nil) { case (acc, office) =>
+        acc ++ super.fields(entry).map {
+          _ ++ Seq(
+            "languageCode" -> getDataItem(office, "LanguageCode"),
+            "name"         -> getDataItem(office, "CustomsOfficeUsualName"),
+            "phoneNumber"  -> getDataItem(entry, "PhoneNumber"),
+            "eMailAddress" -> getDataItem(entry, "EMailAddress"),
+            "id"           -> getDataItem(entry, "ReferenceNumber"),
+            "countryId"    -> getDataItem(entry, "CountryCode"),
+            "roles" -> {
+              val nodes = (entry \\ "dataItem").filter(_.attributes("name").map(_.text).contains("Role"))
+              val array = nodes.map(_.text).distinct.foldLeft(JsArray()) { case (acc, node) =>
+                JsArray(acc.value :+ Json.obj("role" -> node))
               }
-            )
-          }
+              Some(array)
+            }
+          )
+        }
       }
     }
+
   }
 
   case class DeclarationType(name: String) extends StandardCodeList {
@@ -394,6 +392,7 @@ object CodeList {
           "name"                 -> getDataItem(entry, "Name")
         )
       }
+
   }
 
   case class Unit(name: String) extends StandardCodeList {
@@ -412,6 +411,7 @@ object CodeList {
           descriptionKey -> getAttribute(entry, "description")(_("lang").map(_.text).contains("en"))
         )
       )
+
   }
 
   case class AdditionalInformationCodeSubset(name: String) extends P6CodeList {
@@ -528,4 +528,5 @@ object CodeList {
       case "XmlErrorCodes"                                => Some(XmlErrorCodes(name))
       case _                                              => None
     }
+
 }

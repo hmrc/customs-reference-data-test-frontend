@@ -22,6 +22,6 @@ import utils.XmlToJsonConverter.ReferenceDataListXmlToJsonConverter
 import javax.inject.Inject
 
 class ReferenceDataListController @Inject() (
-  mcc: MessagesControllerComponents,
-  converter: ReferenceDataListXmlToJsonConverter
+    mcc: MessagesControllerComponents,
+    converter: ReferenceDataListXmlToJsonConverter
 ) extends ConversionController[ReferenceDataListXmlToJsonConverter](mcc, converter)

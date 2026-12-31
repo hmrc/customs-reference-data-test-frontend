@@ -97,4 +97,5 @@ class ReferenceDataListControllerSpec extends SpecBase with GuiceOneAppPerSuite 
       contentAsJson(result) mustEqual testJson
     }
   }
+
 }

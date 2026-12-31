@@ -23,21 +23,20 @@ import utils.XmlToJsonConverter
 import scala.xml.NodeSeq
 
 class ConversionController[T <: XmlToJsonConverter](
-  mcc: MessagesControllerComponents,
-  converter: T
+    mcc: MessagesControllerComponents,
+    converter: T
 ) extends FrontendController(mcc) {
 
   def convertLists(): Action[NodeSeq] =
-    Action(parse.xml) {
-      request =>
-        val json = converter.convert(request.body)
-        Ok(json)
+    Action(parse.xml) { request =>
+      val json = converter.convert(request.body)
+      Ok(json)
     }
 
   def convertList(listName: String): Action[NodeSeq] =
-    Action(parse.xml) {
-      request =>
-        val json = converter.convert(request.body, listName)
-        Ok(json)
+    Action(parse.xml) { request =>
+      val json = converter.convert(request.body, listName)
+      Ok(json)
     }
+
 }

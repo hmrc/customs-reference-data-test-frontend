@@ -206,89 +206,89 @@ class XmlToJsonConverterSpec extends SpecBase {
         val result = converter.convert(xml)
 
         result mustEqual Json.parse(s"""
-            |{
-            |  "messageInformation" : {
-            |    "messageID" : "$uuid",
-            |    "snapshotDate" : "1996-03-02"
-            |  },
-            |  "lists" : {
-            |    "customsOffices" : {
-            |      "listName" : "CustomsOffices",
-            |      "listEntries" : [
-            |        {
-            |          "state" : "valid",
-            |          "activeFrom" : "2020-03-23",
-            |          "languageCode" : "EN",
-            |          "name" : "CUSTOMS OFFICE SANT JULIÀ DE LÒRIA",
-            |          "phoneNumber" : "+ (376) 84 1090",
-            |          "id" : "AD000001",
-            |          "countryId" : "AD",
-            |          "roles" : [
-            |            {
-            |              "role" : "AUT"
-            |            },
-            |            {
-            |              "role" : "DEP"
-            |            },
-            |            {
-            |              "role" : "DES"
-            |            },
-            |            {
-            |              "role" : "TRA"
-            |            }
-            |          ]
-            |        },
-            |        {
-            |          "state" : "valid",
-            |          "activeFrom" : "2020-03-23",
-            |          "languageCode" : "ES",
-            |          "name" : "ADUANA DE ST. JULIÀ DE LÒRIA",
-            |          "phoneNumber" : "+ (376) 84 1090",
-            |          "id" : "AD000001",
-            |          "countryId" : "AD",
-            |          "roles" : [
-            |            {
-            |              "role" : "AUT"
-            |            },
-            |            {
-            |              "role" : "DEP"
-            |            },
-            |            {
-            |              "role" : "DES"
-            |            },
-            |            {
-            |              "role" : "TRA"
-            |            }
-            |          ]
-            |        },
-            |        {
-            |          "state" : "valid",
-            |          "activeFrom" : "2020-03-23",
-            |          "languageCode" : "FR",
-            |          "name" : "BUREAU DE SANT JULIÀ DE LÒRIA",
-            |          "phoneNumber" : "+ (376) 84 1090",
-            |          "id" : "AD000001",
-            |          "countryId" : "AD",
-            |          "roles" : [
-            |            {
-            |              "role" : "AUT"
-            |            },
-            |            {
-            |              "role" : "DEP"
-            |            },
-            |            {
-            |              "role" : "DES"
-            |            },
-            |            {
-            |              "role" : "TRA"
-            |            }
-            |          ]
-            |        }
-            |      ]
-            |    }
-            |  }
-            |}
-            |""".stripMargin)
+                                       |{
+                                       |  "messageInformation" : {
+                                       |    "messageID" : "$uuid",
+                                       |    "snapshotDate" : "1996-03-02"
+                                       |  },
+                                       |  "lists" : {
+                                       |    "customsOffices" : {
+                                       |      "listName" : "CustomsOffices",
+                                       |      "listEntries" : [
+                                       |        {
+                                       |          "state" : "valid",
+                                       |          "activeFrom" : "2020-03-23",
+                                       |          "languageCode" : "EN",
+                                       |          "name" : "CUSTOMS OFFICE SANT JULIÀ DE LÒRIA",
+                                       |          "phoneNumber" : "+ (376) 84 1090",
+                                       |          "id" : "AD000001",
+                                       |          "countryId" : "AD",
+                                       |          "roles" : [
+                                       |            {
+                                       |              "role" : "AUT"
+                                       |            },
+                                       |            {
+                                       |              "role" : "DEP"
+                                       |            },
+                                       |            {
+                                       |              "role" : "DES"
+                                       |            },
+                                       |            {
+                                       |              "role" : "TRA"
+                                       |            }
+                                       |          ]
+                                       |        },
+                                       |        {
+                                       |          "state" : "valid",
+                                       |          "activeFrom" : "2020-03-23",
+                                       |          "languageCode" : "ES",
+                                       |          "name" : "ADUANA DE ST. JULIÀ DE LÒRIA",
+                                       |          "phoneNumber" : "+ (376) 84 1090",
+                                       |          "id" : "AD000001",
+                                       |          "countryId" : "AD",
+                                       |          "roles" : [
+                                       |            {
+                                       |              "role" : "AUT"
+                                       |            },
+                                       |            {
+                                       |              "role" : "DEP"
+                                       |            },
+                                       |            {
+                                       |              "role" : "DES"
+                                       |            },
+                                       |            {
+                                       |              "role" : "TRA"
+                                       |            }
+                                       |          ]
+                                       |        },
+                                       |        {
+                                       |          "state" : "valid",
+                                       |          "activeFrom" : "2020-03-23",
+                                       |          "languageCode" : "FR",
+                                       |          "name" : "BUREAU DE SANT JULIÀ DE LÒRIA",
+                                       |          "phoneNumber" : "+ (376) 84 1090",
+                                       |          "id" : "AD000001",
+                                       |          "countryId" : "AD",
+                                       |          "roles" : [
+                                       |            {
+                                       |              "role" : "AUT"
+                                       |            },
+                                       |            {
+                                       |              "role" : "DEP"
+                                       |            },
+                                       |            {
+                                       |              "role" : "DES"
+                                       |            },
+                                       |            {
+                                       |              "role" : "TRA"
+                                       |            }
+                                       |          ]
+                                       |        }
+                                       |      ]
+                                       |    }
+                                       |  }
+                                       |}
+                                       |""".stripMargin)
       }
 
       "when RD code lists" in {
@@ -375,38 +375,40 @@ class XmlToJsonConverterSpec extends SpecBase {
 
         val result = converter.convert(xml)
 
-        result mustEqual Json.parse(s"""
-            |{
-            |  "messageInformation" : {
-            |    "messageID" : "$uuid",
-            |    "snapshotDate" : "1996-03-02"
-            |  },
-            |  "lists" : {
-            |    "AdditionalInformation" : {
-            |      "listName" : "AdditionalInformation",
-            |      "listEntries" : [
-            |        {
-            |          "state" : "valid",
-            |          "activeFrom" : "2024-06-20",
-            |          "code" : "00200",
-            |          "description" : "Several occurrences of documents and parties"
-            |        }
-            |      ]
-            |    },
-            |    "AdditionalReference" : {
-            |      "listName" : "AdditionalReference",
-            |      "listEntries" : [
-            |        {
-            |          "state" : "valid",
-            |          "activeFrom" : "2024-01-18",
-            |          "documentType" : "C651",
-            |          "description" : "Electronic administrative document (e-AD), as referred to in Article 3(1) of Reg. (EC) No 684/2009"
-            |        }
-            |      ]
-            |    }
-            |  }
-            |}
-            |""".stripMargin)
+        result mustEqual Json.parse(
+          s"""
+             |{
+             |  "messageInformation" : {
+             |    "messageID" : "$uuid",
+             |    "snapshotDate" : "1996-03-02"
+             |  },
+             |  "lists" : {
+             |    "AdditionalInformation" : {
+             |      "listName" : "AdditionalInformation",
+             |      "listEntries" : [
+             |        {
+             |          "state" : "valid",
+             |          "activeFrom" : "2024-06-20",
+             |          "code" : "00200",
+             |          "description" : "Several occurrences of documents and parties"
+             |        }
+             |      ]
+             |    },
+             |    "AdditionalReference" : {
+             |      "listName" : "AdditionalReference",
+             |      "listEntries" : [
+             |        {
+             |          "state" : "valid",
+             |          "activeFrom" : "2024-01-18",
+             |          "documentType" : "C651",
+             |          "description" : "Electronic administrative document (e-AD), as referred to in Article 3(1) of Reg. (EC) No 684/2009"
+             |        }
+             |      ]
+             |    }
+             |  }
+             |}
+             |""".stripMargin
+        )
       }
 
       "when RD code list" in {
@@ -494,16 +496,17 @@ class XmlToJsonConverterSpec extends SpecBase {
         val result = converter.convert(xml, "AdditionalInformation")
 
         result mustEqual Json.parse(s"""
-            |[
-            |  {
-            |    "state" : "valid",
-            |    "activeFrom" : "2024-06-20",
-            |    "code" : "00200",
-            |    "description" : "Several occurrences of documents and parties"
-            |  }
-            |]
-            |""".stripMargin)
+                                       |[
+                                       |  {
+                                       |    "state" : "valid",
+                                       |    "activeFrom" : "2024-06-20",
+                                       |    "code" : "00200",
+                                       |    "description" : "Several occurrences of documents and parties"
+                                       |  }
+                                       |]
+                                       |""".stripMargin)
       }
     }
   }
+
 }
