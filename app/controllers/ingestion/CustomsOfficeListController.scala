@@ -26,11 +26,12 @@ import javax.inject.Inject
 import scala.concurrent.{ExecutionContext, Future}
 
 class CustomsOfficeListController @Inject() (
-  mcc: MessagesControllerComponents,
-  connector: CustomsReferenceDataConnector
+    mcc: MessagesControllerComponents,
+    connector: CustomsReferenceDataConnector
 )(implicit ec: ExecutionContext)
     extends IngestionController(mcc) {
 
   override def ingest(body: Source[ByteString, ?])(implicit hc: HeaderCarrier): Future[HttpResponse] =
     connector.postCustomsOfficeLists(body)
+
 }

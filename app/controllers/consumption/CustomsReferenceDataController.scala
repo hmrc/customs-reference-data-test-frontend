@@ -26,22 +26,21 @@ import javax.inject.Inject
 import scala.concurrent.ExecutionContext
 
 class CustomsReferenceDataController @Inject() (
-  mcc: MessagesControllerComponents,
-  connector: CustomsReferenceDataConnector
+    mcc: MessagesControllerComponents,
+    connector: CustomsReferenceDataConnector
 )(implicit val ec: ExecutionContext)
     extends FrontendController(mcc) {
 
   def get(listName: String): Action[AnyContent] =
-    Action.async {
-      request =>
-        implicit val hc: HeaderCarrier = HeaderCarrierConverter.fromRequest(request)
-        connector.getList(listName, request.queryString).map {
-          result =>
-            result.status match {
-              case OK        => Ok(result.json)
-              case NOT_FOUND => NotFound(s"$listName not found")
-              case _         => InternalServerError
-            }
+    Action.async { request =>
+      implicit val hc: HeaderCarrier = HeaderCarrierConverter.fromRequest(request)
+      connector.getList(listName, request.queryString).map { result =>
+        result.status match {
+          case OK        => Ok(result.json)
+          case NOT_FOUND => NotFound(s"$listName not found")
+          case _         => InternalServerError
         }
+      }
     }
+
 }

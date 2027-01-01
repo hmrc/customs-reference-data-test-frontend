@@ -97,4 +97,5 @@ class CustomsOfficeListControllerSpec extends SpecBase with GuiceOneAppPerSuite 
       contentAsJson(result) mustEqual testJson
     }
   }
+
 }

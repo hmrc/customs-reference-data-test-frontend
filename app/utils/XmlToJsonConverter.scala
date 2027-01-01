@@ -33,27 +33,25 @@ sealed trait XmlToJsonConverter {
   def predicate(codeList: CodeList): Boolean
 
   def convert(xml: NodeSeq): JsValue = {
-    val lists = (xml \\ "RDEntity").foldLeft[JsObject](Json.obj()) {
-      (acc, entry) =>
-        val listName = (entry \ "@name").text
-        val codeList = CodeList(listName)
-        codeList match {
-          case Some(codeList) if predicate(codeList) =>
-            val listEntries = (entry \\ "RDEntry").foldLeft(JsArray()) {
-              (acc, entry) =>
-                val values = codeList.json(entry)
-                JsArray(acc.value ++ values)
-            }
+    val lists = (xml \\ "RDEntity").foldLeft[JsObject](Json.obj()) { (acc, entry) =>
+      val listName = (entry \ "@name").text
+      val codeList = CodeList(listName)
+      codeList match {
+        case Some(codeList) if predicate(codeList) =>
+          val listEntries = (entry \\ "RDEntry").foldLeft(JsArray()) { (acc, entry) =>
+            val values = codeList.json(entry)
+            JsArray(acc.value ++ values)
+          }
 
-            val list = Json.obj(
-              "listName"    -> listName,
-              "listEntries" -> listEntries
-            )
+          val list = Json.obj(
+            "listName"    -> listName,
+            "listEntries" -> listEntries
+          )
 
-            acc + (codeList.name -> list)
-          case _ =>
-            acc
-        }
+          acc + (codeList.name -> list)
+        case _ =>
+          acc
+      }
     }
 
     val messageInformation = Json.obj(
@@ -69,36 +67,36 @@ sealed trait XmlToJsonConverter {
 
   def convert(xml: NodeSeq, listName: String): JsValue =
     JsArray {
-      (xml \\ "RDEntity").foldLeft[Seq[JsValue]](Nil) {
-        (acc, entry) =>
-          val codeList = CodeList((entry \ "@name").text)
-          codeList match {
-            case Some(codeList) if codeList.name == listName =>
-              (entry \\ "RDEntry").foldLeft[Seq[JsValue]](Nil) {
-                (acc, entry) =>
-                  val values = codeList.json(entry)
-                  acc ++ values
-              }
-            case _ =>
-              acc
-          }
+      (xml \\ "RDEntity").foldLeft[Seq[JsValue]](Nil) { (acc, entry) =>
+        val codeList = CodeList((entry \ "@name").text)
+        codeList match {
+          case Some(codeList) if codeList.name == listName =>
+            (entry \\ "RDEntry").foldLeft[Seq[JsValue]](Nil) { (acc, entry) =>
+              val values = codeList.json(entry)
+              acc ++ values
+            }
+          case _ =>
+            acc
+        }
       }
     }
+
 }
 
 object XmlToJsonConverter {
 
   class ReferenceDataListXmlToJsonConverter @Inject() (
-    override val uuidService: UUIDService,
-    override val timeService: TimeService
+      override val uuidService: UUIDService,
+      override val timeService: TimeService
   ) extends XmlToJsonConverter {
     override def predicate(codeList: CodeList): Boolean = codeList.source == RefDataFeed
   }
 
   class CustomsOfficeListXmlToJsonConverter @Inject() (
-    override val uuidService: UUIDService,
-    override val timeService: TimeService
+      override val uuidService: UUIDService,
+      override val timeService: TimeService
   ) extends XmlToJsonConverter {
     override def predicate(codeList: CodeList): Boolean = codeList.source == ColDataFeed
   }
+
 }

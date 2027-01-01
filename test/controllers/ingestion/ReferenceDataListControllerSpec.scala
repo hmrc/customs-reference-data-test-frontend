@@ -99,4 +99,5 @@ class ReferenceDataListControllerSpec extends SpecBase with GuiceOneAppPerSuite 
       }
     }
   }
+
 }

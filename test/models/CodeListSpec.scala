@@ -79,7 +79,7 @@ class CodeListSpec extends SpecBase with ScalaCheckPropertyChecks {
             "state"        -> "valid",
             "activeFrom"   -> "2024-01-18",
             "documentType" -> "C651",
-            "description"  -> "Electronic administrative document (e-AD), as referred to in Article 3(1) of Reg. (EC) No 684/2009"
+            "description" -> "Electronic administrative document (e-AD), as referred to in Article 3(1) of Reg. (EC) No 684/2009"
           )
         )
       }
@@ -786,9 +786,9 @@ class CodeListSpec extends SpecBase with ScalaCheckPropertyChecks {
 
         result.json(xml) mustEqual Seq(
           Json.obj(
-            "state"       -> "valid",
-            "activeFrom"  -> "2024-06-20",
-            "code"        -> "T1",
+            "state"      -> "valid",
+            "activeFrom" -> "2024-06-20",
+            "code"       -> "T1",
             "description" -> "Goods not having the customs status of Union goods, which are placed under the common transit procedure."
           )
         )
@@ -2006,7 +2006,7 @@ class CodeListSpec extends SpecBase with ScalaCheckPropertyChecks {
 
         result.json(xml) mustEqual Seq(
           Json.obj(
-            "key"   -> "ACE",
+            "key" -> "ACE",
             "value" -> "Customs authority responsible for granting the authorisation of authorised consignee for Union transit"
           )
         )
@@ -2041,12 +2041,11 @@ class CodeListSpec extends SpecBase with ScalaCheckPropertyChecks {
       }
     }
 
-    "when invalid code list" in {
-      forAll(Gen.alphaNumStr) {
-        str =>
-          val result = CodeList(str)
-          result must not be defined
+    "when invalid code list" in
+      forAll(Gen.alphaNumStr) { str =>
+        val result = CodeList(str)
+        result must not be defined
       }
-    }
   }
+
 }

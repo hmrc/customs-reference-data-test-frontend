@@ -27,21 +27,19 @@ import uk.gov.hmrc.play.http.HeaderCarrierConverter
 import scala.concurrent.{ExecutionContext, Future}
 
 abstract class IngestionController(
-  mcc: MessagesControllerComponents
+    mcc: MessagesControllerComponents
 )(implicit ec: ExecutionContext)
     extends FrontendController(mcc) {
 
   def ingest(source: Source[ByteString, ?])(implicit hc: HeaderCarrier): Future[HttpResponse]
 
-  private def streamParser: BodyParser[Source[ByteString, ?]] = BodyParser {
-    _ =>
-      Accumulator.source[ByteString].map(Right.apply)
-  }
+  private def streamParser: BodyParser[Source[ByteString, ?]] =
+    BodyParser(_ => Accumulator.source[ByteString].map(Right.apply))
 
   def post(): Action[Source[ByteString, ?]] =
-    Action(streamParser).async {
-      request =>
-        implicit val hc: HeaderCarrier = HeaderCarrierConverter.fromRequest(request)
-        ingest(request.body).map(_.status).map(Status)
+    Action(streamParser).async { request =>
+      implicit val hc: HeaderCarrier = HeaderCarrierConverter.fromRequest(request)
+      ingest(request.body).map(_.status).map(Status)
     }
+
 }
